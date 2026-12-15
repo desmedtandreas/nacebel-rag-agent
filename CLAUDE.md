@@ -9,10 +9,17 @@ The agent classifies a Belgian company into a NACEBEL code from its website text
 2. let Claude choose the best code and explain why,
 3. search again if the agent is unsure.
 
-## Baseline to beat
-My co-authored master thesis: LLM-assisted pipeline (website crawling, Qwen2.5-7B via Ollama
-for summaries, then clustering) on 643,640 enterprises: 72% sector-level accuracy, 84% top-5.
-The labelled thesis data may be used in this public repo.
+## Background and evaluation
+Builds on my co-authored master thesis: LLM-assisted pipeline (website crawling, Qwen2.5-7B via
+Ollama for summaries, then clustering) on 643,640 enterprises. The thesis evaluation is lost and
+was weak, so its scores (72% / 84%) are NOT a baseline: never present them as one.
+The labelled thesis data (KBO codes, NACEBEL 2025) may be used in this public repo; the
+summaries are being rerun.
+
+Instead, measure a ladder of baselines on the same test set (sector-level accuracy + top-5):
+1. search only (closest description), 2. Claude only (no lookup),
+3. RAG (top-5 search, Claude chooses), 4. full agent (searches again when unsure).
+Plus a small manually verified gold set, because KBO labels are noisy.
 
 ## Stack
 - Python, managed with uv
@@ -26,7 +33,7 @@ The labelled thesis data may be used in this public repo.
 2. Data: load thesis data and NACEBEL descriptions
 3. RAG: index NACEBEL descriptions, test retrieval
 4. Agent: LangGraph flow (retrieve, choose, retry)
-5. Evaluation (accuracy vs. thesis baseline, LLM-as-a-Judge for explanations), then FastAPI, Docker, Azure
+5. Evaluation (baseline ladder + gold set, LLM-as-a-Judge for explanations), then FastAPI, Docker, Azure
 
 ## How to work with me
 - I write the code myself to learn. Guide me in small, jargon-free steps.
